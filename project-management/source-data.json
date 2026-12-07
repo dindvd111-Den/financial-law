@@ -1,0 +1,61 @@
+[
+  {
+    "id": "pmi-intro",
+    "title": "PMI. What Is Project Management",
+    "url": "https://www.pmi.org/about/what-is-project-management",
+    "verified": [
+      "Управление проектом связано с определением содержания, результатов, рисков и коммуникаций.",
+      "Предиктивный подход подходит для устойчивых исходных требований; адаптивный — для неопределенных и меняющихся; гибридный сочетает их."
+    ],
+    "access": "Открытая HTML-страница. Полный PMBOK здесь не опубликован.",
+    "web_ref": "turn345325290view2"
+  },
+  {
+    "id": "pm2-method",
+    "title": "European Commission. PM² Project Management",
+    "url": "https://pm2.europa.eu/pm2-methodologies/pm2-project-management_en",
+    "verified": [
+      "Методология включает систему управления, жизненный цикл, управленческие действия, формы документов и установки команды.",
+      "Переход между фазами связан с проверкой и одобрением достигнутых результатов."
+    ],
+    "access": "Открытая официальная страница; материалы и шаблоны доступны для загрузки.",
+    "web_ref": "turn345325290view0"
+  },
+  {
+    "id": "pm2-artefacts",
+    "title": "European Commission. PM² Artefacts",
+    "url": "https://pm2.europa.eu/pm2-artefacts_en",
+    "verified": [
+      "Начальные документы: запрос на инициацию, обоснование проекта, устав.",
+      "Планирование включает матрицу заинтересованных сторон, рабочий план, план приемки, планы изменений, рисков, качества и коммуникаций.",
+      "Для контроля предусмотрены журналы рисков, проблем, решений и изменений; для выполнения — форма запроса на изменение и отчеты."
+    ],
+    "access": "Открыты PDF/ZIP версии 3.1. Лучше давать ссылки и авторские адаптированные формы, а не перепечатывать целиком.",
+    "web_ref": "turn829819811view2"
+  },
+  {
+    "id": "pmi-wbs",
+    "title": "PMI. Practice Standard for Work Breakdown Structures, Third Edition",
+    "url": "https://www.pmi.org/standards/work-breakdown-structures-third-edition",
+    "verified": [
+      "WBS организует полное содержание проекта и применима к разным жизненным циклам."
+    ],
+    "access": "Открыто описание стандарта; полный 100-страничный стандарт не получен. Не заявлять, что полностью прочитан. Дополнительная открытая авторская статья PMI: https://www.pmi.org/learning/library/applying-work-breakdown-structure-project-lifecycle-6979",
+    "web_ref": "turn345325290view1"
+  },
+  {
+    "id": "scrum",
+    "title": "Ken Schwaber, Jeff Sutherland. Scrum Guide (November 2020)",
+    "url": "https://scrumguides.org/scrum-guide.html",
+    "russian_url": "https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-Russian.pdf",
+    "verified": [
+      "Scrum использует итеративное и инкрементальное создание ценности, прозрачность, инспекцию и адаптацию.",
+      "Три зоны ответственности: Product Owner, Scrum Master и Developers.",
+      "Спринт длится не более месяца; результат должен отвечать Definition of Done.",
+      "Scrum — определенный фреймворк; произвольная групповая работа не становится Scrum только из-за коротких встреч."
+    ],
+    "access": "Открыт полный текст и русский перевод с официального сайта. Русский перевод отмечен как community translation. CC BY-SA 4.0; при дословном воспроизведении учитывать лицензию.",
+    "web_ref": "turn829819811view3",
+    "russian_ref": "turn300733131view0"
+  }
+]
