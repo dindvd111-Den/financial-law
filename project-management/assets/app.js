@@ -75,6 +75,12 @@
     const fields=[...form.querySelectorAll('[data-field]')];
     const team=document.querySelector('[data-team]');
     const name=document.querySelector('[data-author]');
+    if (/^[1-5]$/.test(params.get('team'))) team.value=params.get('team');
+    const section=document.getElementById(location.hash.slice(1));
+    if(section?.matches('details[data-answer-section]')) {
+      form.querySelectorAll('details').forEach(item=>{item.open=item===section;});
+      section.scrollIntoView();
+    }
     let activeKey='',savedFields={};
     const key=()=>`pm-course-2026-v1:${group}:${team.value}`;
     function status(message){setText('[data-save-status]',message);}
