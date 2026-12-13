@@ -4,26 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://finpravo-rgup.dindvd111.chatgpt.site; form-action 'none'; base-uri 'none'">
 <title>Итоговая работа · Финансовое право</title>
 <link rel="stylesheet" href="app.css">
 <script defer src="zip.js"></script>
 <script defer src="questions.js"></script>
-<script defer src="student.js"></script>
+<script defer src="student.js?v=3"></script>
 </head>
 <body>
-<header><nav><a href="../">← Финансовое право</a><span>Северо-Кавказский филиал РГУП</span></nav></header>
+<header><nav><a href="https://dindvd111-den.github.io/financial-law/"> Финансовое право</a><a id="office" href="https://finpravo-rgup.dindvd111.chatgpt.site/teacher" target="_top">Кабинет преподавателя</a></nav></header>
 <main>
 <h1>Итоговое контрольное задание</h1>
-<p class="muted">4 курс, 7 семестр. Выполните оба задания и отправьте файл через СЭО «Фемида».</p>
+<p class="muted">Северо-Кавказский филиал РГУП · 4 курс · 7 семестр</p>
 <div class="layout">
 <aside>
 <section>
-<h2>Выбор варианта</h2>
+<h2>Ваша работа</h2>
 <div class="row"><div><label for="group">Группа</label><select id="group">
 <option value="">Выбрать</option><option value="1">5/23-1</option><option value="2">5/23-2</option><option value="3">5/23-3</option><option value="4">5/23-4</option>
 </select></div><div><label for="number">№ по списку</label><select id="number"><option value="">Выбрать</option></select></div></div>
 <p><small>Вариант определяется по последней цифре номера. Цифре 0 соответствует вариант 10.</small></p>
+<label for="code">Личный код</label><input id="code" type="password" maxlength="50" autocomplete="off" spellcheck="false">
+<p><small>Код выдаёт преподаватель. Не передавайте его другим. По коду можно сдать работу и узнать результат.</small></p>
+<button class="secondary" id="check">Проверить статус</button>
+<p id="receipt" role="status" class="notice"></p>
 <details><summary>Как получить зачёт</summary><p>Дайте правовую квалификацию, укажите нормы и обоснуйте выводы по каждому заданию. За работу в целом преподаватель выставляет от 0 до 6 баллов. Зачёт начинается с 3 баллов.</p></details>
 <details><summary>Оформление и таблицы</summary><p>До 10 страниц А4. Ссылки на акты, статьи и пункты указывайте в тексте. Для таблицы разделяйте ячейки знаком | и начинайте каждую строку с новой строки. В Word можно добавить схемы и сноски.</p></details>
 </section>
@@ -35,21 +39,26 @@
 </section>
 </aside>
 <div>
-<section id="intro"><h2>Укажите номер в списке группы</h2><p>Здесь появятся два задания вашего варианта. Ответы можно набрать в форме или оформить в бланке Word.</p>
-<p class="muted">Форма работает в браузере. До закрытия страницы скачайте свою работу.</p></section>
+<section id="intro"><h2>Укажите номер в списке группы</h2><p>Выберите группу и номер, напишите два ответа и укажите источники. Нажмите «Сдать работу» и дождитесь номера принятой работы.</p>
+<p class="muted">Черновик хранится только до закрытия страницы. Сохраните копию в Word. Для официальной сдачи прикрепите файл в СЭО «Фемида».</p></section>
 <div id="work" hidden>
 <section class="variant" aria-live="polite"><p id="variant"></p><h2 id="topic"></h2></section>
-<article><h2>Задание 1</h2><p id="q1"></p><label for="a1">Ответ на задание 1</label><textarea id="a1" rows="7"></textarea></article>
-<article><h2>Задание 2</h2><p id="q2"></p><label for="a2">Ответ на задание 2</label><textarea id="a2" rows="7"></textarea></article>
+<article><h2>Задание 1</h2><p id="q1"></p><label for="a1">Ответ на задание 1</label><textarea id="a1" rows="7" maxlength="24000"></textarea></article>
+<article><h2>Задание 2</h2><p id="q2"></p><label for="a2">Ответ на задание 2</label><textarea id="a2" rows="7" maxlength="24000"></textarea></article>
 <section>
-<h2>Подготовка файла</h2>
-<label for="refs">Список использованных источников</label><textarea id="refs" rows="4"></textarea>
+<h2>Сдача преподавателю</h2>
+<label for="refs">Список использованных источников</label><textarea id="refs" rows="4" maxlength="6000"></textarea>
+<p><small>На сервер поступят оба ответа, источники, группа и номер. Не указывайте в тексте ФИО, контакты и другие личные данные. После сдачи исправления возможны по запросу преподавателя.</small></p>
+<button id="send">Сдать работу</button><p role="status" id="sent" class="notice"></p>
+</section>
+<section>
+<h2>Копия для СЭО «Фемида»</h2>
 <label for="name">Фамилия, имя, отчество (при наличии)</label><input id="name" maxlength="160" autocomplete="off">
-<p><small>Ответы и ФИО включаются только в ваш файл. Черновик можно скачать в любое время и продолжить в Word.</small></p>
+<p><small>ФИО из этого поля попадёт только в файл Word. Черновик можно скачать в любое время и продолжить в Word.</small></p>
 <div class="actions"><button id="save">Скачать работу в Word</button><button class="secondary" id="draft">Скачать черновик</button></div>
 <p id="status" role="status" class="notice"></p>
-<p>Проверьте файл, пополните оглавление номерами страниц и прикрепите работу к заданию в личном кабинете. Скачивание файла не означает сдачу.</p>
-<a href="https://femida.raj.ru/my/" target="_blank" rel="noopener noreferrer">Открыть СЭО «Фемида» ↗</a>
+<p>Проверьте файл, пополните оглавление номерами страниц и прикрепите работу к заданию в личном кабинете. Отправка на сайте не загружает файл в «Фемиду».</p>
+<a href="https://femida.raj.ru/my/" target="_blank" rel="noopener noreferrer">Открыть СЭО «Фемида»</a>
 </section>
 </div>
 </div>

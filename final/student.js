@@ -126,3 +126,43 @@ async function save(draft){
 }
 el('draft').onclick=()=>save(true);
 el('save').onclick=()=>save(false);
+
+const service=new URL(el('office').href).origin;
+let decision=null;
+const identity=()=>({g:+el('group').value,n:+el('number').value,code:el('code').value.trim()});
+function notice(text,error=false){
+  for(const id of ['receipt','sent']){
+    el(id).textContent=text;
+    el(id).classList.toggle('alert',error);
+  }
+}
+function reset(){decision=null;notice('')}
+for(const id of ['group','number','code'])el(id).addEventListener('input',reset);
+async function submit(send){
+  const data=identity();
+  const ids=['group','number','code',...(send?parts:[])];
+  const missing=ids.find(id=>!el(id).value.trim());
+  if(missing){el(missing).focus();el(missing).setCustomValidity('Заполните это поле.');el(missing).reportValidity();el(missing).setCustomValidity('');return}
+  if(send){
+    if(!confirm('Сдать работу преподавателю? Группа 5/23-'+data.g+', № '+data.n+', вариант '+active+'.'))return;
+    Object.assign(data,{variant:active,version:decision},Object.fromEntries(parts.map(id=>[id,el(id).value.trim()])));
+  }
+  const lock=['group','number','code','check','send',...parts];
+  lock.forEach(id=>el(id).disabled=true);
+  notice(send?'Отправляем работу…':'Проверяем статус…');
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
+  try{
+    const res=await fetch(service+'/api/'+(send?'submit':'status'),{method:'POST',credentials:'omit',mode:'cors',redirect:'error',signal:controller.signal,body:JSON.stringify(data)});
+    const r=await res.json();
+    if(!res.ok&&r.error){notice(r.error,true);return}
+    if(!res.ok||r.g!==data.g||r.n!==data.n||(send&&!r.id))throw Error();
+    decision=r.version??null;
+    if(!r.id){notice('Код верен. Работа ещё не сдана.');return}
+    const at=new Date(r.created).toLocaleString('ru-RU',{timeZone:'Europe/Moscow'});
+    const state=r.grade==null?'На проверке у преподавателя.':r.grade==='Доработка'?'Вернули на доработку. Исправьте ответы и сдайте повторно.':r.grade+' из 6 · '+(+r.grade>=3?'Зачтено':'Не зачтено');
+    notice('Работа № '+r.id+' принята '+at+' (МСК). Попытка '+r.attempt+'.\n'+state+(r.note?'\n'+r.note:''));
+  }catch{notice('Нет подтверждения от сервера. Сохраните ответы в Word и нажмите «Проверить статус», прежде чем повторять отправку. Если связи нет, сообщите преподавателю.',true)}
+  finally{clearTimeout(timer);lock.forEach(id=>el(id).disabled=false)}
+}
+el('check').onclick=()=>submit(false);
+el('send').onclick=()=>submit(true);
