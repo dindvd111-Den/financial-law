@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="app.css">
 <script defer src="zip.js"></script>
 <script defer src="questions.js"></script>
-<script defer src="student.js?v=3"></script>
+<script defer src="student.js?v=4"></script>
 </head>
 <body>
 <header><nav><a href="https://dindvd111-den.github.io/financial-law/"> Финансовое право</a><a id="office" href="https://finpravo-rgup.dindvd111.chatgpt.site/teacher" target="_top">Кабинет преподавателя</a></nav></header>
@@ -43,13 +43,21 @@
 <p class="muted">Черновик хранится только до закрытия страницы. Сохраните копию в Word. Для официальной сдачи прикрепите файл в СЭО «Фемида».</p></section>
 <div id="work" hidden>
 <section class="variant" aria-live="polite"><p id="variant"></p><h2 id="topic"></h2></section>
+<section>
+<h2>Ответы для преподавателя</h2>
+<p>Заполните поля ниже или перенесите текст из бланка этого курса. Нажмите «Сдать работу» в конце формы.</p>
+<details><summary>Перенести ответы из Word</summary>
+<label for="source">Заполненный бланк или черновик .docx</label><input id="source" type="file" accept=".docx">
+<p><small>Сохраните заголовки заданий и списка источников. В форму перейдут текст и строки простых таблиц. Сам файл и титульный лист останутся на вашем устройстве. Проверьте ссылки и оформление.</small></p>
+<p id="imported" class="notice" role="status"></p></details>
+</section>
 <article><h2>Задание 1</h2><p id="q1"></p><label for="a1">Ответ на задание 1</label><textarea id="a1" rows="7" maxlength="24000"></textarea></article>
 <article><h2>Задание 2</h2><p id="q2"></p><label for="a2">Ответ на задание 2</label><textarea id="a2" rows="7" maxlength="24000"></textarea></article>
 <section>
 <h2>Сдача преподавателю</h2>
 <label for="refs">Список использованных источников</label><textarea id="refs" rows="4" maxlength="6000"></textarea>
 <p><small>На сервер поступят оба ответа, источники, группа и номер. Не указывайте в тексте ФИО, контакты и другие личные данные. После сдачи исправления возможны по запросу преподавателя.</small></p>
-<button id="send">Сдать работу</button><p role="status" id="sent" class="notice"></p>
+<div class="actions"><button id="send">Сдать работу</button><button id="recheck" class="secondary">Узнать результат</button></div><p role="status" id="sent" class="notice"></p>
 </section>
 <section>
 <h2>Копия для СЭО «Фемида»</h2>
