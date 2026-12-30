@@ -127,7 +127,7 @@ async function save(draft){
 el('draft').onclick=()=>save(true);
 el('save').onclick=()=>save(false);
 
-const service=new URL(el('office').href).origin;
+const service='https://finpravo-rgup.dindvd111.chatgpt.site';
 let decision=null,accepted=false;
 const identity=()=>({g:+el('group').value,n:+el('number').value,code:el('code').value.trim()});
 function notice(text,error=false){
